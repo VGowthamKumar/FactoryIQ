@@ -10,13 +10,7 @@ const [A,V,O]=tenants;
 try{
  await mongoose.connect(config.mongo,{serverSelectionTimeoutMS:7000});
  await Promise.all([User.init(),...Object.values(RecordModels).map(m=>m.init())]);
- const seedPassword = process.env.SEED_PASSWORD;
-
-if (!seedPassword || seedPassword.length < 12) {
-  throw new Error("Set SEED_PASSWORD to a strong password.");
-}
-
-const password = await bcrypt.hash(seedPassword, 12);
+ const password = await bcrypt.hash('FactoryIQ@123', 12);
  for(const account of [
    {name:'Alex Morgan',email:'admin@factoryiq.demo',role:'admin',customer:''},
    {name:'Taylor Lee',email:'employee@factoryiq.demo',role:'employee',customer:''},
